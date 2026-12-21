@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b13">
+  <title>Condo Server</title>
+  <style>
+    :root{
+      --bg:#100b13; --panel:#1b1420; --panel2:#211827;
+      --text:#f8f3f8; --muted:#a99eac; --pink:#f044a2;
+      --pink2:#ff68bd; --line:#342638;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;background:var(--bg);color:var(--text);
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    }
+    a{color:inherit;text-decoration:none}
+    .page{width:min(100%,760px);margin:auto;padding:0 16px 36px}
+    header{
+      height:76px;display:flex;align-items:center;gap:12px;
+      border-bottom:1px solid #2a202d;padding:0 max(18px,calc((100vw - 760px)/2));
+      background:#120d15;
+    }
+    .logo{
+      width:40px;height:40px;border-radius:11px;background:#fff;
+      display:grid;place-items:center;color:#6c5cff;font-size:25px;font-weight:950;
+      box-shadow:0 0 18px #f044a244;
+    }
+    .brand{font-size:19px;font-weight:900;letter-spacing:-.5px}
+    .brand span{color:var(--pink2)}
+    .hero{
+      position:relative;margin:18px 0 26px;height:180px;border-radius:20px;
+      overflow:hidden;border:1px solid #39283a;background:#241a2b;
+    }
+    .hero>img,
+.hero>video {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+    .hero:after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(90deg,#100b13b8,transparent 75%),linear-gradient(0deg,#100b13a8,transparent 70%);
+      pointer-events:none;
+    }
+    .live{
+      position:absolute;z-index:1;top:14px;left:16px;
+      background:var(--pink);border-radius:7px;padding:5px 12px;
+      font-size:10px;font-weight:900;letter-spacing:1.5px;
+    }
+    .profile{
+      position:absolute;z-index:1;left:16px;bottom:15px;display:flex;
+      align-items:center;gap:10px;padding:7px 14px 7px 7px;
+      border:1px solid #ffffff28;border-radius:30px;background:#100d16d9;
+      font-size:12px;font-weight:750;
+    }
+    .avatar{
+      width:34px;height:34px;border-radius:50%;object-fit:cover;
+      border:2px solid var(--pink);
+    }
+    .intro{text-align:center;padding:0 10px 23px}
+    .eyebrow{
+      display:inline-block;border:1px solid #8d285d;background:#35152b;
+      color:#ff70bc;border-radius:30px;padding:6px 16px;
+      font-size:10px;font-weight:900;letter-spacing:2px;
+    }
+    h1{font-size:clamp(28px,6vw,38px);letter-spacing:-1.2px;margin:13px 0 7px}
+    .intro p{color:var(--muted);font-size:14px;line-height:1.5;max-width:470px;margin:0 auto}
+    .actions{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;min-height:45px;
+      padding:0 24px;border-radius:28px;font-size:13px;font-weight:800;
+      border:1px solid var(--line);background:#1b1520;
+    }
+    .btn.primary{background:linear-gradient(100deg,#ed3e9b,#f45bb0);border:0;box-shadow:0 8px 24px #ed3e9b35}
+    .stats{
+      display:grid;grid-template-columns:repeat(3,1fr);margin:0 auto 26px;
+      padding:15px 5px;background:#17111b;border:1px solid #302337;border-radius:17px;
+    }
+    .stat{text-align:center;border-right:1px solid #302337}
+    .stat:last-child{border:0}
+    .stat strong{display:block;color:var(--pink2);font-size:19px;font-weight:950}
+    .stat span{display:block;color:var(--muted);font-size:9px;font-weight:850;letter-spacing:1px;margin-top:2px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
+    .section-head h2{font-size:17px;margin:0;font-weight:850}
+    .section-head small{font-size:11px;color:var(--muted)}
+    .server-list{display:grid;gap:16px}
+    .server{
+      overflow:hidden;border-radius:19px;background:var(--panel);
+      border:1px solid #332638;box-shadow:0 10px 26px #00000020;
+    }
+    .server-image{height:190px;position:relative;background:#2a2030}
+    .server-image img{width:100%;height:100%;object-fit:cover;display:block}
+    .availability{
+      position:absolute;right:12px;top:12px;background:#421c39e8;
+      border:1px solid #a33b79;color:#ffb0d8;border-radius:20px;
+      padding:6px 11px;font-size:10px;font-weight:900;letter-spacing:.7px;
+    }
+    .server-info{padding:15px 17px 17px}
+    .server-title{font-size:17px;font-weight:850;margin:0}
+    .server-region{font-size:12px;color:var(--muted);margin-top:5px}
+    .server-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:12px}
+    .online{display:flex;align-items:center;gap:8px;color:#c9becb;font-size:12px}
+    .faces{display:flex;padding-left:2px}
+    .faces img{
+      width:31px;height:31px;border-radius:50%;object-fit:cover;
+      border:2px solid var(--pink);margin-left:-3px;background:#302337;
+    }
+    .join{
+      display:flex;align-items:center;justify-content:center;width:100%;height:46px;
+      margin-top:15px;border-radius:13px;background:linear-gradient(100deg,#ed3e9b,#f45bb0);
+      color:white;font-size:13px;font-weight:900;letter-spacing:.4px;
+      box-shadow:0 7px 18px #ed3e9b25;
+    }
+    footer{text-align:center;color:#817684;font-size:11px;padding:26px 12px 0}
+    @media(min-width:650px){
+      .server-list{grid-template-columns:1fr 1fr}
+      .server-image{height:180px}
+      .hero{height:220px}
+    }
+    @media(max-width:380px){
+      .page{padding-left:11px;padding-right:11px}
+      .hero{height:155px}
+      .server-image{height:160px}
+      .btn{padding:0 17px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">▣</div>
+    <div class="brand">CONDO <span>SERVER</span></div>
+  </header>
+
+  <main class="page">
+    <!-- GANTI GAMBAR HERO: ubah src="images/hero.jpg" ke nama/path gambar milikmu -->
+    <section class="hero">
+     <video autoplay muted loop playsinline>
+  <source src="images/hero.mp4" type="video/mp4">
+</video>
+      <span class="live">● LIVE</span>
+      <div class="profile">
+        <img class="avatar" src="images/avatar.jpg" alt="Avatar Condo Games">
+        <span>Condo_Games</span>
+      </div>
+    </section>
+
+    <section class="intro">
+      <span class="eyebrow">CONDO SERVER OFFICIAL</span>
+      <h1>Condo Server</h1>
+      <p>Lower ping, an active community, and a seamless experience. Join the community and choose your server.</p>
+      <div class="actions">
+        <a class="btn primary" href="#servers">Join Condo Server</a>
+        <a class="btn" href="#guide">Server Guide</a>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Server statistics">
+      <div class="stat"><strong>11.0K</strong><span>ACTIVE PLAYERS</span></div>
+      <div class="stat"><strong>3</strong><span>DEDICATED SERVERS</span></div>
+      <div class="stat"><strong>22ms</strong><span>AVG. PING</span></div>
+    </section>
+
+    <section id="servers">
+      <div class="section-head">
+        <h2>▣ Private Servers</h2>
+        <small>3 Servers • Update status</small>
+      </div>
+
+      <div class="server-list">
+        <!-- SERVER 1: ganti gambar, nama, region, jumlah pemain, dan link di bagian ini -->
+        <article class="server">
+          <div class="server-image">
+            <img src="images/server-1.jpg" alt="Condo Apartment">
+            <span class="availability">✓ AVAILABLE</span>
+          </div>
+          <div class="server-info">
+            <h3 class="server-title">Condo Apartment</h3>
+            <div class="server-region">Korea · BEST</div>
+            <div class="server-bottom">
+              <div class="online">
+                <div class="faces">
+                  <img src="images/avatar-1.jpg" alt="">
+                  <img src="images/avatar-2.jpg" alt="">
+                  <img src="images/avatar-3.jpg" alt="">
+                </div>
+                <span>14 / 20 Online</span>
+              </div>
+            </div>
+            <a class="join" href="https://www.roblox.ss/games/123974602339071/UP-Just-a-baseplate?privateServerLinkCode=99637947121324653152782558161379" target="_blank" rel="noopener noreferrer">JOIN SERVER</a>
+          </div>
+        </article>
+
+        <!-- SERVER 2 -->
+        <article class="server">
+          <div class="server-image">
+            <img src="images/server-2.jpg" alt="Condo Main">
+            <span class="availability">✓ AVAILABLE</span>
+          </div>
+          <div class="server-info">
+            <h3 class="server-title">Condo Main</h3>
+            <div class="server-region">Singapore</div>
+            <div class="server-bottom">
+              <div class="online">
+                <div class="faces">
+                  <img src="images/avatar-4.jpg" alt="">
+                  <img src="images/avatar-5.jpg" alt="">
+                </div>
+                <span>2 / 20 Online</span>
+              </div>
+            </div>
+            <a class="join" href="https://www.roblox.ss/games/123974602339071/UP-Just-a-baseplate?privateServerLinkCode=99637947121324653152782558161379" target="_blank" rel="noopener noreferrer">JOIN SERVER</a>
+          </div>
+        </article>
+
+        <!-- SERVER 3 -->
+        <article class="server">
+          <div class="server-image">
+            <img src="images/server-3.jpg" alt="Condo Server 3">
+            <span class="availability">✓ AVAILABLE</span>
+          </div>
+          <div class="server-info">
+            <h3 class="server-title">Condo Server 3</h3>
+            <div class="server-region">Indonesia</div>
+            <div class="server-bottom">
+              <div class="online">
+                <div class="faces">
+                  <img src="images/avatar-6.jpg" alt="">
+                  <img src="images/avatar-7.jpg" alt="">
+                </div>
+                <span>0 / 20 Online</span>
+              </div>
+            </div>
+            <a class="join" href="https://www.roblox.ss/games/123974602339071/UP-Just-a-baseplate?privateServerLinkCode=99637947121324653152782558161379" target="_blank" rel="noopener noreferrer">JOIN SERVER</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="guide">
+      <footer>CONDO SERVER • COMMUNITY SERVERS</footer>
+    </section>
+  </main>
+</body>
+</html>
